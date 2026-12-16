@@ -6,21 +6,17 @@ A 3D typing racing game. Type the word on a crystal to shatter it.
 
 HOW TO PLAY ON YOUR COMPUTER
 ----------------------------
-The game has to be opened through a small local web server, because
-browsers won't load the 3D car models from a file you double-click.
+Unzip the folder, then double-click index.html. It opens in your
+browser with the real car models and engine sounds.
 
-Mac:      double-click "Start Typerdrive (Mac).command"
-          (the first time, you may need to right-click it and choose Open)
-Windows:  double-click "Start Typerdrive (Windows).bat"
+Keep index.html next to the cars and sounds folders: the game loads
+its models and sounds from them.
 
-Either one starts the server and opens the game at http://localhost:8765
-Close the terminal window to stop it.
+You need an internet connection: the 3D engine and the fonts load
+from the web.
 
-Both need Python 3 installed (Macs usually have it; on Windows get it
-from python.org and tick "Add Python to PATH" while installing).
-
-You also need an internet connection: the 3D engine and the fonts
-load from the web.
+Optional: the "Start Typerdrive" files run the game from a small
+local web server at http://localhost:8765 instead (needs Python 3).
 
 Your progress (coins, cars, levels, run history) is saved in your
 browser on this computer. It is separate from the online version.
@@ -28,8 +24,9 @@ browser on this computer. It is separate from the online version.
 WHAT'S INSIDE
 -------------
 index.html   the whole game
-cars/        the 8 car models (.glb)
-sounds/      the recorded engine loops (.wav)
+cars/        the 8 car models, packed so they load when you open
+             index.html directly
+sounds/      the recorded engine loops, packed the same way
 
 ENGINE SOUND CREDITS
 --------------------

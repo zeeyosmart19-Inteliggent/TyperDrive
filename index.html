@@ -381,6 +381,7 @@ const DEF={coins:0,xp:0,owned:['sienna'],car:'sienna',paint:{},up:{heart:0,shiel
 let save;try{save=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('typerdrive2')||'{}'))}catch{save=structuredClone(DEF)}
 if(!Array.isArray(save.hist))save.hist=[];for(const k of ['up','mis','daily','life'])save[k]=Object.assign({},DEF[k],save[k]);
 for(const k in save.paint)if(save.paint[k]>=PAINTS.length)delete save.paint[k];
+if(!Array.isArray(save.owned)||!save.owned.length)save.owned=['sienna'];if(!save.owned.includes('sienna'))save.owned.unshift('sienna');if(!save.owned.includes(save.car))save.car='sienna';
 const persist=()=>{try{localStorage.setItem('typerdrive2',JSON.stringify(save))}catch{}};
 const level=()=>{let l=1,x=save.xp;while(x>=l*600){x-=l*600;l++}return{l,x,need:l*600}};
 
@@ -816,7 +817,14 @@ function fallbackCar(c){
   g.userData={paint:[pm],wheels,dims:{W:S[0],H:.35+S[1]+S[4]+.1}};return g}
 function isGlass(m){return /glass|window|windscreen|wind_?shield|lens|light|lamp/i.test(m.name)||m.transparent}
 const CAR_BLOB={sienna:'acdb1ab6e67e291bd90a93e1e83717fa',gls:'a4493bc3a1629913c0809d08dcb3e37f',fennec:'4016ccd487353763e99ce7cf74ef30e9',supra:'6578586cc8fcc90e4d6279f48a1bb65b',gt3r:'a360fcc9f1a1a0579bd627a3d954a884',agera:'734e8ade03ee5c20ceda251e1c681164',jesko:'bcafab8d0ff54922ea04503d6255a094',fenomeno:'c65e1d5c2eced29fe60ab1a89d5d436e'};
-const carLocal=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||!location.hostname;const carURLs=id=>carLocal?[`cars/${id}.glb`,'/_blob/'+CAR_BLOB[id]]:['/_blob/'+CAR_BLOB[id],`cars/${id}.glb`];
+const carLocal=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||!location.hostname;const carURLs=id=>carLocal?['js:'+`cars/${id}.glb`,`cars/${id}.glb`,'/_blob/'+CAR_BLOB[id]]:['/_blob/'+CAR_BLOB[id],`cars/${id}.glb`];
+/* Opened straight from disk (file://), browsers refuse to fetch the model and sound files. The download therefore also carries each
+   file as a small script (cars/x.glb.js, sounds/x.wav.js) holding the same bytes, which a page opened from disk is allowed to load. */
+const fileDataP={};
+function fileData(path){return fileDataP[path]||(fileDataP[path]=new Promise((res,rej)=>{const T=window.TD_FILES||(window.TD_FILES={});
+  const done=()=>{const b64=T[path];if(!b64)return rej(new Error('missing '+path));delete T[path];const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);res(u.buffer)};
+  if(T[path])return done();const sc=document.createElement('script');sc.src=path+'.js';sc.onload=done;sc.onerror=()=>{delete fileDataP[path];rej(new Error('no '+path))};document.head.appendChild(sc)}))}
+async function getBytes(path){if(carLocal){try{return await fileData(path)}catch(e){}}const r=await fetch(path);if(!r.ok)throw new Error(path);return r.arrayBuffer()}
 function normalise(obj){
   obj.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3());
   if(size.y>size.x&&size.y>size.z){obj.rotation.x=-Math.PI/2;obj.updateMatrixWorld(true);box.setFromObject(obj);box.getSize(size)}
@@ -880,7 +888,7 @@ async function setCar(id){
   if(!obj){
     obj=await new Promise(res=>{const tm=setTimeout(()=>$('load').style.display='block',300);
       const fail=()=>{clearTimeout(tm);$('load').style.display='none';res(fallbackCar(c))};
-      const urls=carURLs(id);let ui=0;const tryLoad=()=>loader.load(urls[ui],gl=>{clearTimeout(tm);$('load').style.display='none';const o=gl.scene;
+      const urls=carURLs(id);let ui=0;const ld=(u,a,b,c)=>u.startsWith('js:')?fileData(u.slice(3)).then(buf=>loader.parse(buf,'',a,c),c):loader.load(u,a,b,c);const tryLoad=()=>ld(urls[ui],gl=>{clearTimeout(tm);$('load').style.display='none';const o=gl.scene;
         o.traverse(m=>{if(m.isMesh){if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();const ms=Array.isArray(m.material)?m.material:[m.material];for(const x of ms){if(x.map)x.map.anisotropy=8;if(isGlass(x)&&x.opacity===1){x.transparent=true;x.opacity=.55}}}});
         const paint=upgradeCar(o);normalise(o);const w=new THREE.Group();w.add(o);if(c.flip)w.rotation.y=Math.PI;
         let wheels=[];try{wheels=splitWheels(w,!!c.flip)}catch(e){wheels=[]}
@@ -1008,7 +1016,7 @@ const SB={};let sbLoading=false;
 function loadSamples(){if(sbLoading||!ac)return;sbLoading=true;
   const order=[save.car,...Object.keys(SMP).filter(k=>k!==save.car)];
   (async()=>{for(const id of order){if(!SMP[id])continue;const parts=SMP[id].ev?['lo']:['lo','hi'],o={};
-    try{for(const k of parts){const r=await fetch(`sounds/${SMP[id].src||id}_${k}.wav`);if(!r.ok)throw 0;o[k]=await ac.decodeAudioData(await r.arrayBuffer())}}catch(e){continue}
+    try{for(const k of parts){o[k]=await ac.decodeAudioData(await getBytes(`sounds/${SMP[id].src||id}_${k}.wav`))}}catch(e){continue}
     SB[id]=o;if(eng&&eng.voice&&eng.voice.id===id&&!eng.voice.smp){engKill(eng.voice);eng.voice=engBuild(id)}}})()}
 function engBuild(id){const P=ENG[id]||ENG.sienna,V={id,P,nodes:[],rpm:P.idle,boost:0,g:0,cut:1,thr:0,lastThr:0,rev:0,revDur:1,shiftT:0};
   const out=ac.createGain();out.gain.value=0;out.connect(master);V.out=out;const keep=n=>(V.nodes.push(n),n);
