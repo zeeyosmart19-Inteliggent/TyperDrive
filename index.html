@@ -177,6 +177,24 @@ button.pill{background:var(--glass2);color:var(--ink);border:1px solid var(--lin
 .tap{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);background:var(--glass2);border:1px solid var(--line);padding:10px 18px;border-radius:8px;font-weight:600;display:none;pointer-events:auto;color:#fff}
 .load{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);background:var(--glass2);border:1px solid var(--line);padding:9px 16px;border-radius:8px;font:600 12px var(--ft);letter-spacing:.1em;text-transform:uppercase;display:none;z-index:8}
 @media(max-width:620px){.typed{bottom:max(132px,17vh)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.ach{grid-template-columns:minmax(0,1fr)}.stats div{font-size:19px}.carname{display:none}#garage.on{align-items:stretch}.gauge{width:92px;height:92px}.spd b{font-size:26px}.nitro{width:26vw}}
+.story{position:absolute;left:50%;top:max(92px,calc(env(safe-area-inset-top) + 86px));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));display:none;pointer-events:auto;background:var(--glass2);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:12px 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.story.on{display:block}
+.story .sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.story .sh b{font:700 15px var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.story .sh span{font:600 12px var(--ft);color:var(--acc);white-space:nowrap}
+.story .sh button{font:600 12px var(--ft);color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.story .st{position:relative;margin-top:8px;font:500 clamp(17px,2.2vw,22px)/1.5 var(--ft);max-height:6em;overflow:hidden}
+.story .st span{color:rgba(255,255,255,.55)}
+.story .st span.ok{color:var(--acc)}
+.story .st span.cur{color:#fff;background:rgba(255,181,71,.3);border-radius:3px;box-shadow:0 2px 0 var(--acc)}
+.story .st span.bad{background:rgba(255,64,64,.55)}
+.pz{position:absolute;right:max(16px,2.6vw);bottom:max(18px,4vh);width:46px;height:46px;border-radius:50%;background:var(--glass2);border:1px solid var(--line);color:#fff;font:700 15px var(--ft);pointer-events:auto;cursor:pointer;display:none;touch-action:manipulation}
+@media(pointer:coarse){.pz{display:block}}
+body.kbup .typed{bottom:calc(var(--kbh) + 10px)}
+body.kbup .dash{display:none}
+body.kbup .pz{bottom:calc(var(--kbh) + 64px);right:12px}
+body.kbup .tap{display:none!important}
+@media(max-height:500px){.story{top:64px;padding:8px 12px}.story .st{font-size:16px;max-height:4.5em}}
 @media(prefers-reduced-motion:reduce){.fx,.toast,.cine{transition:none}.scr.on,.hud.on,.boss.on{animation:none}}
 </style>
 </head>
@@ -202,6 +220,8 @@ button.pill{background:var(--glass2);color:var(--ink);border:1px solid var(--lin
     <div class="nitro"><span class="lb">Nitro</span><div class="nseg" id="hn"></div></div>
   </div>
   <div class="typed idle" id="typed"></div>
+  <div class="story" id="story"><div class="sh"><b id="stName"></b><span id="stPct"></span><button id="stSkip" type="button">Skip</button></div><div class="st" id="stText"></div></div>
+  <button class="pz" id="pz" type="button" aria-label="Pause">II</button>
 </div>
 <div class="fx" id="vig"></div><div class="fx" id="slowfx"></div><div class="fx" id="nitrofx"></div><div class="fx" id="flash"></div>
 <div class="cine" id="cineT"></div><div class="cine" id="cineB"></div>
@@ -256,7 +276,7 @@ button.pill{background:var(--glass2);color:var(--ink);border:1px solid var(--lin
 <section class="scr" id="how">
   <div class="card">
     <h2>How to play</h2>
-    <p style="margin-bottom:12px;color:var(--mute)">Start typing any crystal's word. Your car locks on and fires when the word is done. Mistakes break your combo. Every few blasts in a row charge nitro for double points and a burst of speed.</p>
+    <p style="margin-bottom:12px;color:var(--mute)">Start typing any crystal's word, short or long. Your car locks on and fires when the word is done. Every so often a short story appears: type it to the end for a big bonus. Mistakes break your combo. Every few blasts in a row charge nitro for double points and a burst of speed.</p>
     <div class="how">
       <div><i class="gem" style="background:#ff5b3a;color:#ff5b3a"></i>Red: a regular crystal</div>
       <div><i class="gem" style="background:#ffc531;color:#ffc531"></i>Gold: 10 coins</div>
@@ -361,7 +381,8 @@ const MODES=[
  {id:'zen',n:'Zen cruise',d:'No crashes, no pressure. Just type',hearts:0,speed:18,coin:.5,zen:1},
  {id:'hard',n:'Hardcore',d:'1 heart, faster, double coins',hearts:1,speed:32,coin:2,boss:1500},
  {id:'boss',n:'Boss rush',d:'Boss after boss. How many can you beat?',hearts:3,speed:24,coin:1.2,rush:1},
- {id:'daily',n:'Daily run',d:'Same words for everyone today. +150 coins on your first run',hearts:3,speed:22,coin:1,boss:1500,daily:1}];
+ {id:'daily',n:'Daily run',d:'Same words for everyone today. +150 coins on your first run',hearts:3,speed:22,coin:1,boss:1500,daily:1},
+ {id:'story',n:'Story drive',d:'Type short stories while you cruise. Big bonus for each one',hearts:0,speed:18,coin:1,zen:1,story:1}];
 const UPS=[
  {k:'heart',n:'Extra heart',d:'Start every run with one more heart',cost:[300,800,1600]},
  {k:'shield',n:'Starter shield',d:'Begin each run with a shield up',cost:[900]},
@@ -375,6 +396,19 @@ const W1='zap fox sun ion orb arc jet ray gem sky cab hex mix pop rev fin tow zi
 const W2='blaze comet drift ember flare glide hover laser nitro orbit pixel quake rally storm turbo vapor whirl crash dune frost jungle canyon rocket spark thrust boost prism lunar solar quartz tiger raven cobra viper falcon breeze magma cactus desert summit glacier palms thunder engine piston clutch sprint jumbo knight lemon mango ninja panda quest radar tornado unicorn voltage walrus xenon yodel zigzag'.split(' ');
 const W3='velocity starlight overdrive hyperjump afterburn moonshine skyrocket gravity firewall cyclone blizzard asteroid momentum quantum supernova lightning wildfire overclock spectrum horizon twilight adrenaline turbocharge kilometers checkpoint roadrunner tumbleweed snowstorm waterfall skyscraper'.split(' ');
 const PHRASES=['full throttle','type like thunder','no brakes today','faster than light','eyes on the road','crystal crusher','boss battle begins','hold the line','keys of fury','ride the lightning','burn the asphalt','never look back','turbo fingers','one more lap','the road is mine','victory lap'];
+
+const W4='character onomatopoeia adventure beautiful chocolate dangerous education fantastic generation happiness important knowledge landscape mysterious notorious operation passenger question remarkable satisfying temperature understand vocabulary wonderful yesterday accelerate basketball celebration determination encyclopedia friendship geography hippopotamus imagination journalism kindergarten legendary magnificent neighborhood opportunity photography refrigerator spectacular transportation unbelievable volunteer watermelon architecture butterfly championship dictionary electricity firefighter grasshopper headquarters independent jellyfish keyboardist lumberjack microscope nightingale observatory personality quarterback relationship skateboard thunderstorm underground extraordinary archaeologist communication responsibility constellation'.split(' ');
+const STORIES=[
+ ['The last gas station','The sign said no gas for ninety miles. Max laughed and kept driving. An hour later the engine coughed twice and stopped. A coyote walked up to the window and seemed to laugh too.'],
+ ['Night driver','Every night at midnight a red car passes my house with no lights on. Last night I finally waved. This time it slowed down, and someone waved back.'],
+ ['The race','Grandpa said his old truck could beat my new car. I laughed until the light turned green. He won by three seconds. He has never told me what is under that hood.'],
+ ['Lost puppy','We found a puppy asleep by the highway, curled inside an old tire. We drove to six towns looking for his owner. By the seventh town, we had already given him a name.'],
+ ['Mountain pass','Snow covered the road and the map was useless. Then a fox stepped into the headlights and trotted ahead of us. We followed it all the way down to the lights of the valley.'],
+ ['The keyboard champion','Mia typed so fast that smoke rose from her keys. The judges checked for tricks and found none. When they asked for her secret, she smiled and said she just never looked back.'],
+ ['Desert rain','It had not rained in the town for two years. When the first drops hit the road, every door opened at once. Old men danced, children shouted, and nobody went back inside.'],
+ ['Message in the dash','I bought a used car for almost nothing. In the glove box was a note from the last owner. It said, she likes country music and hates hills, please be kind to her.'],
+ ['City lights','Dad drove me through the city after dark so I could count the lit windows. I asked who was behind them. He said thousands of people, each one the main character of a story.'],
+ ['The shortcut','My brother swore he knew a shortcut to the beach. We saw two farms, a waterfall, and a very angry goose. It took five extra hours and it was the best day of the summer.']];
 
 /* ================= save ================= */
 const DEF={coins:0,xp:0,owned:['sienna'],car:'sienna',paint:{},up:{heart:0,shield:0,magnet:0,slow:0,nitro:0},mis:{words:0,combo:0,dist:0,gold:0,boss:0},ach:{},best:{},bossTotal:0,earned:0,mode:'endless',muted:false,daily:{last:'',streak:0},dailyRun:'',gfx:'auto',hist:[],life:{runs:0,words:0,keys:0,good:0,dist:0,time:0,bestWpm:0,bestCombo:0,bestDist:0,topKmh:0}};
@@ -921,7 +955,8 @@ const gemLights=[];for(let i=0;i<3;i++){const l=new THREE.PointLight(0xffffff,0,
 const flashL=new THREE.PointLight(0xffffff,0,30,2);scene.add(flashL);
 function label(g){
   const c=g.cv,x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const word=curWord(g).toUpperCase();
-  x.font=`700 ${g.isBoss?62:70}px Rajdhani,'Arial Narrow',sans-serif`;const sp=6;let tw=0;for(const ch of word)tw+=x.measureText(ch).width+sp;tw-=sp;
+  let fs=g.isBoss?62:70,sp=6,tw=0;const fit=()=>{x.font=`700 ${fs}px Rajdhani,'Arial Narrow',sans-serif`;tw=-sp;for(const ch of word)tw+=x.measureText(ch).width+sp};fit();
+  if(tw>c.width-84){sp=3;fs=Math.floor(fs*(c.width-84)/tw);fit()}
   const w=tw+64,h=96,X=(c.width-w)/2,Y=16,locked=g===lock,err=g.err>0,col=err||g.danger?'#ff4040':TYPES[g.type].c;
   x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;x.fillStyle=locked?'rgba(14,16,22,.92)':'rgba(10,12,18,.72)';x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,14):x.rect(X,Y,w,h);x.fill();x.shadowBlur=0;
   x.lineWidth=locked?5:3;x.strokeStyle=locked?(err?'#ff4040':'#ffb547'):col;x.globalAlpha=locked?1:.85;x.stroke();x.globalAlpha=1;
@@ -938,7 +973,7 @@ function makeGem(type,big=1){const m=new THREE.Group();const sh=new THREE.Mesh(c
   if(type==='bomb'){const band=new THREE.Mesh(bandGeo,bombBand);band.rotation.x=Math.PI/2;m.add(band)}
   m.userData.core=core;return m}
 function spawn(forceType,fromBoss){
-  const used=new Set(gems.map(g=>curWord(g)[0]));let word,p=pool();for(let i=0;i<25;i++){word=rpick(p);if(!used.has(word[0]))break}
+  const used=new Set(gems.map(g=>curWord(g)[0]));let word,p=rng()<.2+Math.min(.25,dist/12000)?W4:pool();for(let i=0;i<25;i++){word=rpick(p);if(!used.has(word[0]))break}
   if(used.has(word[0]))return;
   let type=forceType||'n';
   if(!forceType){const r=rng();if(r<.07)type='gold';else if(r<.11)type='shield';else if(r<.15)type='slow';else if(r<.18&&hearts<maxHearts&&mode.hearts)type='heart';else if(r<.21)type='bomb';else if(r<.24)type='double';else if(r<.27)type='magnet'}
@@ -1198,7 +1233,7 @@ function startRun(){
   const cp=carP();
   state='play';speed=mode.speed;dist=0;score=0;combo=0;maxCombo=0;maxHearts=mode.hearts?(mode.id==='hard'?1:mode.hearts+save.up.heart+(cp.heart||0)):0;hearts=maxHearts;
   shield=save.up.shield>0||!!cp.shield;slowT=doubleT=magnetT=nitroT=0;nitro=0;coinsRun=0;lock=null;spawnGap=34;coinGap=60;timeLeft=mode.timer||0;bossLevel=0;blastN=0;ts=1;tsHold=0;runT=0;
-  nextBoss=mode.rush?0:(mode.boss||Infinity);
+  nextBoss=mode.rush?0:(mode.boss||Infinity);story=null;$('story').classList.remove('on');$('typed').style.display='';nextStory=mode.story?20:(mode.timer||mode.rush)?Infinity:600;
   run={words:0,gold:0,keys:0,good:0,t:0,done:{},boss:0,bomb:0,cg:[0],st:0,top:0};resetBiome();
   show(null);$('hud').classList.add('on');$('htimer').textContent=mode.timer?Math.ceil(timeLeft):'';$('hw').textContent=BIOMES[0].n;
   renderHUD();typed();kb.value='';kb.focus();
@@ -1227,9 +1262,36 @@ let popT;function pop(s){const e=$('pop');e.textContent=s;e.style.opacity=1;e.an
 const toastQ=[];let toastBusy=false;function toast(s){toastQ.push(s);if(!toastBusy)nextToast()}
 function nextToast(){const s=toastQ.shift();if(!s){toastBusy=false;return}toastBusy=true;const e=$('toast');e.textContent=s;e.classList.add('on');setTimeout(()=>{e.classList.remove('on');setTimeout(nextToast,350)},2200)}
 
+/* ================= stories ================= */
+let story=null,nextStory=Infinity,lastStory=-1;
+const isLetter=c=>/[a-z ]/i.test(c);
+function endStory(){story=null;$('story').classList.remove('on');$('typed').style.display='';spawnGap=30;nextStory=dist+(mode.story?60:900);typed()}
+function startStory(){
+  let i=Math.floor(rng()*STORIES.length);if(i===lastStory)i=(i+1)%STORIES.length;lastStory=i;
+  const [n,text]=STORIES[i],box=$('stText');box.innerHTML='';
+  for(const ch of text){const e=document.createElement('span');e.textContent=ch;box.appendChild(e)}
+  story={text,p:0,err:0,els:[...box.children]};$('stName').textContent=n;$('story').classList.add('on');$('typed').style.display='none';
+  pop('Story time');storyMark();
+}
+function storyMark(){const s=story,e=s.els[s.p];if(e){e.classList.add('cur');const b=$('stText');b.scrollTop=Math.max(0,e.offsetTop-b.clientHeight/3)}
+  $('stPct').textContent=Math.floor(s.p/s.text.length*100)+'%'}
+function storyKey(ch){
+  const s=story,want=s.text[s.p].toLowerCase();run.keys++;
+  if(ch!==want){s.err++;miss();const e=s.els[s.p];e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),250);return}
+  run.good++;sfx.key(s.p%8+1);
+  do{s.els[s.p].classList.remove('cur');s.els[s.p].classList.add('ok');s.p++}while(s.p<s.text.length&&!isLetter(s.text[s.p]));
+  if(s.p<s.text.length){storyMark();return}
+  const perfect=s.err===0,v=gain(perfect?120:60);score+=s.text.length*(perfect?30:15)*smul();
+  pop((perfect?'Perfect story':'Story done')+'  +'+v+' coins');sfx.chime([523,659,784,1046,1318]);
+  endStory();renderHUD();checkProgress();
+}
+$('stSkip').onclick=()=>{if(state==='play'&&story){endStory();kb.focus()}};
+$('pz').onclick=()=>{kb.blur();pause()};
+
 /* ================= typing ================= */
 function key(ch){
   if(state!=='play')return;ch=ch.toLowerCase();
+  if(story){storyKey(ch);return}
   if(ch===' '&&!(lock&&curWord(lock)[lock.p]===' '))return;
   run.keys++;
   if(!lock){const c=gems.filter(g=>curWord(g)[0]===ch).sort((a,b)=>b.z-a.z)[0];
@@ -1300,7 +1362,7 @@ function metaAch(){if(save.owned.length>=3)award('cars3');if(save.owned.some(id=
 function misHTML(live){return Object.keys(MIS).map(k=>{const n=misTarget(k),v=live?Math.min(n,misVal(k)):0,dn=live&&run.done[k];
   return`<div class="m${dn?' done':''}"><span>${MIS[k].t(n)}</span><span>${dn?'Done  ':''}+${misReward(k)}</span>${live?`<div class="bar"><i style="width:${v/n*100}%"></i></div>`:''}</div>`}).join('')}
 function gameOver(reason){
-  if(state!=='play')return;state='over';musicOn=false;lock=null;typed();brakeT=1.5;slowmo(.3,1.1);document.body.classList.add('cin');
+  if(state!=='play')return;state='over';musicOn=false;lock=null;story=null;$('story').classList.remove('on');$('typed').style.display='';typed();brakeT=1.5;slowmo(.3,1.1);document.body.classList.add('cin');
   for(const g of [...gems]){shatter(g.m.position,TYPES[g.type].c,4);removeGem(g)}
   const mins=Math.max(run.t,1)/60,wpm=Math.round(run.good/5/mins),acc=run.keys?Math.round(run.good/run.keys*100):100;
   const mis=misHTML(true);let bonus=0;for(const k in MIS)if(run.done[k]){bonus+=misReward(k);save.mis[k]++}
@@ -1458,8 +1520,14 @@ function fpsWatch(rdt){if(save.gfx!=='auto'||state!=='play')return;fpsAcc+=rdt;f
   if(avg>30&&qi>0){qi--;applyQ();toast('Graphics adjusted to '+Q.n+' for smoother play')}else if(avg<13&&qi<2&&!qUp){qUp=1;qi++;applyQ()}}
 
 /* ================= loop ================= */
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function resize(){const w=innerWidth,h=innerHeight,vv=window.visualViewport;R.setSize(w,h,false);cam.aspect=w/h;
+  let kh=vv&&document.activeElement===kb&&Math.abs(vv.scale-1)<.05?Math.round(h-vv.height-vv.offsetTop):0;if(kh<80)kh=0;
+  document.body.classList.toggle('kbup',kh>0);document.body.style.setProperty('--kbh',kh+'px');
+  if(kh)cam.setViewOffset(w,h,0,kh*.45,w,h);else cam.clearViewOffset();
+  cam.updateProjectionMatrix()}
 addEventListener('resize',resize);
+if(window.visualViewport){visualViewport.addEventListener('resize',resize);visualViewport.addEventListener('scroll',resize)}
+kb.addEventListener('blur',()=>setTimeout(resize,50));
 const tmpV=new V3(),camP=new V3(6,2,8),camV=new V3(),camT=new V3(),look=new V3(0,1,-10),lookT=new V3();
 let last=performance.now(),hudT=0,spdShown=0;
 function frame(now){
@@ -1467,10 +1535,11 @@ function frame(now){
   if(tsHold>0){tsHold-=rdt;if(tsHold<=0)ts=1}else ts+=(1-ts)*Math.min(1,rdt*3);
   const dt=rdt*ts*(slowT>0?.45:1),playing=state==='play',inG=state==='garage',over=state==='over';
   if(playing){runT+=rdt;
-    run.t+=rdt;speed=Math.min(66,speed+.42*rdt);const vs0=speed+(nitroT>0?14:0);dist+=vs0*dt*.5;run.top=Math.max(run.top,vs0*3.6);if((run.st+=rdt)>=5){run.st-=5;run.cg.push(run.good)}
-    if(!boss||!mode.rush){spawnGap-=vs0*dt*(boss?.45:1);if(spawnGap<=0){spawn();spawnGap=Math.max(15,48-dist/120)*rnd(.8,1.2)*(mode.zen?1.4:1)}}
+    run.t+=rdt;if(!story)speed=Math.min(66,speed+.42*rdt);const vs0=speed+(nitroT>0?14:0);dist+=vs0*dt*.5;run.top=Math.max(run.top,vs0*3.6);if((run.st+=rdt)>=5){run.st-=5;run.cg.push(run.good)}
+    const storyDue=dist>=nextStory&&!boss;if(storyDue&&!story&&!gems.length)startStory();
+    if(!story&&!storyDue&&(!boss||!mode.rush)){spawnGap-=vs0*dt*(boss?.45:1);if(spawnGap<=0){const n0=gems.length;spawn();const L=gems.length>n0?curWord(gems[gems.length-1]).length:0;spawnGap=Math.max(15,48-dist/120)*rnd(.8,1.2)*(mode.zen?1.4:1)+Math.max(0,L-6)*3.5}}
     coinGap-=vs0*dt;if(coinGap<=0){spawnCoins();coinGap=rnd(70,130)}
-    if(!boss&&dist>=nextBoss&&!mode.zen&&!mode.timer)spawnBoss();
+    if(!boss&&!story&&!storyDue&&dist>=nextBoss&&!mode.zen&&!mode.timer)spawnBoss();
     slowT=Math.max(0,slowT-rdt);doubleT=Math.max(0,doubleT-rdt);magnetT=Math.max(0,magnetT-rdt);const wasN=nitroT>0;nitroT=Math.max(0,nitroT-rdt);if(wasN&&nitroT<=0)sfx.blow();
     if(mode.timer){timeLeft-=rdt;if(timeLeft<=0){timeLeft=0;renderHUD();gameOver("Time's up")}}
     const nb=Math.floor(dist/1200)%BIOMES.length;if(nb!==biome){prevB=biome;biome=nb;bT=0;envHalf=0;toast('Entering '+BIOMES[nb].n);swapAhead(BIOMES[nb].id);$('hw').textContent=BIOMES[nb].n;setWeather()}
@@ -1507,7 +1576,7 @@ function frame(now){
     b.fire-=dt;if(b.fire<=0&&b.z>-60){b.fire=Math.max(2.2,5-bossLevel*.3);spawn(null,true)}
     if(b.timer<=0)b.z+=vs*dt*3.5;
     b.m.position.set(b.x,7+Math.sin(b.t*2)*.6,b.z);
-    b.sp.position.set(b.x,15.5,b.z);b.sp.scale.set(.075*7,.075,1);b.sp.renderOrder=2000;
+    b.sp.position.set(b.x,15.5,b.z);{const k=.075*Math.min(1,cam.aspect*1.25);b.sp.scale.set(k*7,k,1)}b.sp.renderOrder=2000;
     $('hbt').textContent=Math.max(0,Math.ceil(b.timer))+'s';
     if(b.z>-3)crash(b)}
   for(const g of [...gems]){if(g.isBoss)continue;
@@ -1517,7 +1586,7 @@ function frame(now){
     const core=g.m.userData.core;core.material.opacity=.75+Math.sin(t*6+g.lane)*.2;if(g.type==='bomb')core.visible=Math.sin(t*(g.danger?18:6))>0;
     if(g.err>0){g.err-=rdt;if(g.err<=0)label(g)}
     const jx=g.err>0?Math.sin(t*90)*.18:0;
-    g.sp.position.set(g.x+jx,3.7+g.ly+Math.sin(t*2.4+g.lane)*.22,g.z);g.sp.renderOrder=1000+Math.floor(g.z);{const k=(.05+.038*Math.max(0,1+g.z/175))*bs;g.sp.scale.set(k*6,k,1)}
+    g.sp.position.set(g.x+jx,3.7+g.ly+Math.sin(t*2.4+g.lane)*.22,g.z);g.sp.renderOrder=1000+Math.floor(g.z);{const k=(.05+.038*Math.max(0,1+g.z/175))*bs*Math.min(1,cam.aspect*1.25);g.sp.scale.set(k*6,k,1)}
     const dg=g.z>-30;if(dg!==g.danger){g.danger=dg;label(g)}
     if(playing&&g.z>-1.4)crash(g)}
   {const near=gems.filter(g=>g.z>-110).sort((a,b)=>b.z-a.z);for(let i=0;i<gemLights.length;i++){const l=gemLights[i],g=near[i];if(g&&i<Q.gl){l.position.copy(g.m.position);l.color.copy(C(TYPES[g.type].c));l.intensity=(g.isBoss?3:1.6)*(.85+Math.sin(t*6+i)*.15)*(.4+.6*(cur.night+.35));l.distance=g.isBoss?40:16}else l.intensity=0}}
