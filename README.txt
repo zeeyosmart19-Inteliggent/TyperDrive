@@ -1,19 +1,19 @@
 TYPERDRIVE
 ==========
-By Zeeyo Games®
+By Zeeyo Games™
 
 A 3D typing racing game. Type the word on a crystal to shatter it.
 
 HOW TO PLAY ON YOUR COMPUTER
 ----------------------------
 Unzip the folder, then double-click index.html. It opens in your
-browser with the real car models and engine sounds.
+browser with the car models and engine sounds.
 
 Keep index.html next to the cars and sounds folders: the game loads
 its models and sounds from them.
 
-You need an internet connection: the 3D engine and the fonts load
-from the web.
+It works without an internet connection. Keep the vendor folder too:
+it holds the 3D engine and the fonts.
 
 Optional: the "Start Typerdrive" files run the game from a small
 local web server at http://localhost:8765 instead (needs Python 3).
@@ -24,9 +24,11 @@ browser on this computer. It is separate from the online version.
 WHAT'S INSIDE
 -------------
 index.html   the whole game
-cars/        the 8 car models, packed so they load when you open
+cars/        the 8 original car models, packed so they load when you open
              index.html directly
 sounds/      the recorded engine loops, packed the same way
+
+vendor/      the 3D engine and the fonts
 
 ENGINE SOUND CREDITS
 --------------------

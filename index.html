@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typerdrive</title>
 <meta name="author" content="Zeeyo Games">
-<meta name="description" content="Typerdrive by Zeeyo Games is a realistic 3D typing racing game. Drive real car models down an endless highway through six environments: desert highway, alpine pass, coastal highway, downtown at dusk, tropical coast road and a rainy midnight highway. Blast floating crystals by typing their words. Six game modes (endless, time attack, zen, hardcore, boss rush, daily run), bosses, power-ups, nitro, a garage with eight cars and paint, upgrades, levels, missions, achievements and daily rewards. Dynamic sky, shadows, reflections, weather, engine sound and adaptive graphics quality.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Typerdrive by Zeeyo Games is a realistic 3D typing racing game. Drive eight original cars down an endless highway through six environments: desert highway, alpine pass, coastal highway, downtown at dusk, tropical coast road and a rainy midnight highway. Blast floating crystals by typing their words. Six game modes (endless, time attack, zen, hardcore, boss rush, daily run), bosses, power-ups, nitro, a garage with eight cars and paint, upgrades, levels, missions, achievements and daily rewards. Dynamic sky, shadows, reflections, weather, engine sound and adaptive graphics quality.">
+<link href="vendor/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--acc:#ffb547;--acc2:#ff7a3d;--ink:#f3f5f9;--mute:rgba(226,232,245,.6);--glass:rgba(9,12,18,.55);--glass2:rgba(11,14,21,.84);--line:rgba(255,255,255,.1);--good:#43d68a;--bad:#ff4d4d;--fd:Rajdhani,'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;--ft:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -176,7 +175,7 @@ button.pill{background:var(--glass2);color:var(--ink);border:1px solid var(--lin
 .hint{color:var(--mute);font-size:12px;text-align:center;margin-top:10px;letter-spacing:.04em}
 .tap{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);background:var(--glass2);border:1px solid var(--line);padding:10px 18px;border-radius:8px;font-weight:600;display:none;pointer-events:auto;color:#fff}
 .load{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);background:var(--glass2);border:1px solid var(--line);padding:9px 16px;border-radius:8px;font:600 12px var(--ft);letter-spacing:.1em;text-transform:uppercase;display:none;z-index:8}
-@media(max-width:620px){.typed{bottom:max(132px,17vh)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.ach{grid-template-columns:minmax(0,1fr)}.stats div{font-size:19px}.carname{display:none}#garage.on{align-items:stretch}.gauge{width:92px;height:92px}.spd b{font-size:26px}.nitro{width:26vw}}
+@media(max-width:620px){.scr{padding-top:132px}.topbar{background:rgba(10,12,18,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}.topbar .row{flex-wrap:nowrap;gap:6px}.topbar button.ghost{font-size:11px;padding-left:9px;padding-right:9px;white-space:nowrap}.typed{bottom:max(132px,17vh)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.ach{grid-template-columns:minmax(0,1fr)}.stats div{font-size:19px}.carname{display:none}#garage.on{align-items:stretch}.gauge{width:92px;height:92px}.spd b{font-size:26px}.nitro{width:26vw}}
 .story{position:absolute;left:50%;top:max(92px,calc(env(safe-area-inset-top) + 86px));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));display:none;pointer-events:auto;background:var(--glass2);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:12px 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .story.on{display:block}
 .story .sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -199,7 +198,7 @@ body.kbup .tap{display:none!important}
 </style>
 </head>
 <body>
-<div id="boot"><span class="pres">Zeeyo Games<sup>®</sup> presents</span><b>Typerdrive</b><div class="bar"><i id="bootbar"></i></div><small id="bootmsg">Preparing the road</small></div>
+<div id="boot"><span class="pres">Zeeyo Games<sup>™</sup> presents</span><b>Typerdrive</b><div class="bar"><i id="bootbar"></i></div><small id="bootmsg">Preparing the road</small></div>
 <input id="kb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type words here">
 
 <div class="fx" id="shade"></div>
@@ -243,7 +242,7 @@ body.kbup .tap{display:none!important}
     <p class="hint">Enter to race · Esc drops a target or pauses</p>
     <div class="menuNav"><button class="ghost" id="nGarage">Garage</button><button class="ghost" id="nProfile">Profile</button><button class="ghost" id="nMissions">Missions &amp; awards</button><button class="ghost" id="nHow">How to play</button></div>
   </div>
-  <div class="brandbar"><button class="brand" id="brandBtn" aria-label="About Zeeyo Games">Zeeyo Games<sup>®</sup></button></div>
+  <div class="brandbar"><button class="brand" id="brandBtn" aria-label="About Zeeyo Games">Zeeyo Games<sup>™</sup></button></div>
 </section>
 
 <section class="scr" id="garage">
@@ -303,7 +302,7 @@ body.kbup .tap{display:none!important}
 
 <section class="scr" id="about">
   <div class="card" style="width:min(460px,100%);text-align:center">
-    <div class="logo">ZEEYO GAMES<sup>®</sup></div>
+    <div class="logo">ZEEYO GAMES<sup>™</sup></div>
     <p class="credit"><b>Typerdrive</b> was created by <b>Zeeyo</b>.</p>
     <p class="sub">© 2026 Zeeyo Games. All rights reserved.</p>
     <p class="sub" style="font-size:12px;margin-top:14px;line-height:1.5">Engine recordings from Wikimedia Commons: Edvvc (CC BY-SA 3.0), Automotion Media, Fabio Rojas Pichardo and FiExhaust (CC BY 3.0). Trimmed into loops; the loop files are shared under the same licenses.</p>
@@ -344,11 +343,11 @@ body.kbup .tap{display:none!important}
   </div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Lensflare.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/Sky.js"></script>
+<script src="vendor/Lensflare.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -365,14 +364,14 @@ const DTMAX=.05;
 
 /* ================= data ================= */
 const CARS=[
- {id:'sienna',flip:1,name:'Toyota Sienna XSE',cls:'van',price:0,perk:'The family-van starter. No perk, all heart.',p:{}},
- {id:'gls',flip:1,name:'Mercedes-Benz GLS 580',cls:'suv',price:600,perk:'+1 heart every run',p:{heart:1}},
- {id:'fennec',name:'Fennec',cls:'rocket',price:1200,perk:'Starts every run with a shield',p:{shield:1}},
- {id:'supra',flip:1,name:'Toyota Supra A90 LB Works',cls:'sport',price:2000,perk:'+25% coins',p:{coin:.25}},
- {id:'gt3r',flip:1,name:'Porsche 911 GT3 R',cls:'sport',price:3500,perk:'Nitro lasts twice as long',p:{nitro:2}},
- {id:'agera',flip:1,name:'Koenigsegg Agera',cls:'hyper',price:5000,perk:'Combo multiplier builds 50% faster',p:{combo:1}},
- {id:'jesko',flip:1,name:'Koenigsegg Jesko Attack',cls:'hyper',price:7500,perk:'Every 5th blast fires a bonus laser',p:{pierce:1}},
- {id:'fenomeno',flip:1,name:'Lamborghini Fenomeno',cls:'hyper',price:10000,perk:'+1 heart, +50% coins and a shield',p:{heart:1,coin:.5,shield:1}}];
+ {id:'sienna',file:'nomad',flip:1,name:'Nomad Family Van',cls:'van',price:0,perk:'The family-van starter. No perk, all heart.',p:{}},
+ {id:'gls',file:'atlas',flip:1,name:'Atlas Grand SUV',cls:'suv',price:600,perk:'+1 heart every run',p:{heart:1}},
+ {id:'fennec',file:'fox',flip:1,name:'Desert Fox',cls:'rocket',price:1200,perk:'Starts every run with a shield',p:{shield:1}},
+ {id:'supra',file:'kaze',flip:1,name:'Kaze GT Widebody',cls:'sport',price:2000,perk:'+25% coins',p:{coin:.25}},
+ {id:'gt3r',file:'strada',flip:1,name:'Strada R Cup',cls:'sport',price:3500,perk:'Nitro lasts twice as long',p:{nitro:2}},
+ {id:'agera',file:'aurora',flip:1,name:'Aurora X8',cls:'hyper',price:5000,perk:'Combo multiplier builds 50% faster',p:{combo:1}},
+ {id:'jesko',file:'tempest',flip:1,name:'Tempest Attack',cls:'hyper',price:7500,perk:'Every 5th blast fires a bonus laser',p:{pierce:1}},
+ {id:'fenomeno',file:'furia',flip:1,name:'Furia V12',cls:'hyper',price:10000,perk:'+1 heart, +50% coins and a shield',p:{heart:1,coin:.5,shield:1}}];
 const CLS={van:'Minivan',suv:'Luxury SUV',rocket:'Rocket car',sport:'Sports car',hyper:'Hypercar'};
 const PAINTS=['#c8102e','#f2c230','#1c4fd8','#0f7a4a','#e8e8e6','#16171b','#ff6a13','#5b2bd6','#8a9199','#0aa3b5'];
 const MODES=[
@@ -850,8 +849,7 @@ function fallbackCar(c){
   for(const x of [-1,1])for(const z of [-1,1]){const piv=new THREE.Group();piv.rotation.order='YXZ';piv.position.set(x*S[0]/2,.38,z*S[2]*.32);const w=new THREE.Mesh(wg,tire);w.rotation.z=Math.PI/2;const r=new THREE.Mesh(rg,rim);r.rotation.z=Math.PI/2;piv.add(w,r);g.add(piv);wheels.push({piv,r:.38,front:z<0,sign:-1})}
   g.userData={paint:[pm],wheels,dims:{W:S[0],H:.35+S[1]+S[4]+.1}};return g}
 function isGlass(m){return /glass|window|windscreen|wind_?shield|lens|light|lamp/i.test(m.name)||m.transparent}
-const CAR_BLOB={sienna:'acdb1ab6e67e291bd90a93e1e83717fa',gls:'a4493bc3a1629913c0809d08dcb3e37f',fennec:'4016ccd487353763e99ce7cf74ef30e9',supra:'6578586cc8fcc90e4d6279f48a1bb65b',gt3r:'a360fcc9f1a1a0579bd627a3d954a884',agera:'734e8ade03ee5c20ceda251e1c681164',jesko:'bcafab8d0ff54922ea04503d6255a094',fenomeno:'c65e1d5c2eced29fe60ab1a89d5d436e'};
-const carLocal=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||!location.hostname;const carURLs=id=>carLocal?['js:'+`cars/${id}.glb`,`cars/${id}.glb`,'/_blob/'+CAR_BLOB[id]]:['/_blob/'+CAR_BLOB[id],`cars/${id}.glb`];
+const inApp=location.protocol==='typerdrive:';const carLocal=!inApp&&(location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||!location.hostname);const carURLs=id=>{const f=`cars/${CARS.find(c=>c.id===id).file}.glb`;return carLocal?['js:'+f,f]:[f]};
 /* Opened straight from disk (file://), browsers refuse to fetch the model and sound files. The download therefore also carries each
    file as a small script (cars/x.glb.js, sounds/x.wav.js) holding the same bytes, which a page opened from disk is allowed to load. */
 const fileDataP={};
@@ -881,7 +879,7 @@ function upMat(x,isPaint){const nm=(x.name||'').toLowerCase();
   x.envMapIntensity=1;
   if(/tyre|tire|rubber|tread/.test(nm)){x.metalness=0;x.roughness=.9}
   else if(/rim|wheel|chrome|exhaust|mirror|alloy|disc|rotor|metal/.test(nm)){x.metalness=.95;x.roughness=Math.min(x.roughness,.28)}
-  else if(/carbon/.test(nm)){x.metalness=.35;x.roughness=.32}
+  else if(/carbon/.test(nm)){x.metalness=.1;x.roughness=.42;x.envMapIntensity=.4}
   else if(/light|lamp|lens|drl/.test(nm)){x.roughness=.08;x.metalness=.2;if(x.transparent)x.depthWrite=false}
   else{if(x.metalness>.9&&!x.metalnessMap)x.metalness=.4;x.roughness=clamp(x.roughness,.3,1)}
   return x}
@@ -1466,6 +1464,7 @@ function pause(){if(state!=='play')return;state='pause';show('pause');musicOn=fa
 function resume(){state='play';show(null);kb.focus();if(ac){musicOn=true;nextT=ac.currentTime+.05}}
 $('resume').onclick=resume;$('quit').onclick=()=>{state='play';show(null);gameOver('Run ended')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+kb.addEventListener('keydown',e=>{if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;e.preventDefault();key(e.key)});
 kb.addEventListener('input',()=>{const v=kb.value;kb.value='';for(const c of v)key(c)});
 /* coin cheat: hold Enter + A + C (any order) on a keyboard, or triple-tap the coin counter; again to turn off. 200 coins per millisecond. */
 let cheatOn=false,cheatT=0,cheatSave=0,cheatIv=0;const held=new Set();let chordUsed=false,enterPending=false,enterChord=false;
